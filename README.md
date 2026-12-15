@@ -1,180 +1,226 @@
-# YOLO-CCT: YOLO with Compact Convolutional Transformer Backbone
 
-## Final Project: Transformer-Enhanced Object Detection
+# YOLO-CCT: Transformer-Enhanced Object Detection
 
-**Status:** ✅ COMPLETE (December 2025)
+![Python](https://img.shields.io/badge/Python-Programming-blue?logo=python)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep_Learning-orange?logo=pytorch)
+![YOLO](https://img.shields.io/badge/YOLO-Object_Detection-purple)
+![Transformer](https://img.shields.io/badge/CCT-Transformer-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-This project successfully modifies the YOLO object detection model by replacing its standard Darknet backbone with a Compact Convolutional Transformer (CCT). The implementation demonstrates that transformer-based backbones can achieve **97.8% parameter reduction** while maintaining functional object detection capabilities.
+**Author:** Kalkidan Debassu  
+**University:** University of the District of Columbia  
+**Project Completed:** December 2025  
+**Domain:** Artificial Intelligence, Deep Learning and Computer Vision
 
-### 🎯 Final Results
-- ✅ **Training Complete**: 25 epochs, 34.1 hours
-- ✅ **mAP@0.5**: 21.88% on Pascal VOC 2012
-- ✅ **Model Size**: 5.22 MB (1.37M parameters)
-- ✅ **Loss Reduction**: 84.6% (28.96 → 4.47)
-- ✅ **Detections**: Successful multi-class object detection
+## Project Overview
 
-## Project Structure
+YOLO-CCT is an experimental object detection architecture that combines a Compact Convolutional Transformer (CCT) backbone with a YOLO-style detection head.
 
+The project investigates whether a lightweight transformer-based architecture can provide functional multi-class object detection while maintaining a small model size and reduced computational requirements.
+
+## Project Objectives
+
+- Implement a Compact Convolutional Transformer backbone.
+- Integrate transformer-based feature extraction with YOLO detection.
+- Train a multi-class object detection model using PyTorch.
+- Evaluate detection performance and CPU inference speed.
+- Investigate the trade-off between model complexity and detection accuracy.
+
+## Model Architecture
+
+```mermaid
+flowchart TD
+    A[Input Image 224 x 224] --> B[Convolutional Tokenizer]
+    B --> C[CCT Transformer Encoder]
+    C --> D[Spatial Feature Map]
+    D --> E[YOLO Detection Head]
+    E --> F[Bounding Boxes]
+    E --> G[Objectness Scores]
+    E --> H[Class Predictions]
 ```
-yolo_cct/
-├── models/
-│   ├── __init__.py
-│   ├── cct_backbone.py      # CCT backbone with transformer layers
-│   ├── yolo_head.py          # YOLO detection head
-│   └── yolo_cct.py           # Complete YOLO-CCT model
-├── utils/
-│   ├── __init__.py
-│   ├── dataset.py            # Pascal VOC dataset loader
-│   └── loss.py               # YOLO loss function
-├── outputs/                  # Training results and models
-├── train.py                  # Training script
-├── evaluate.py               # Evaluation (mAP, FPS)
-└── test.py                   # Test on sample images
-```
 
-## Architecture
+### Architecture Configuration
 
-### CCT Backbone
-- **ConvTokenizer**: 7×7 conv (stride 2) → 3×3 conv (stride 2)
-- **Transformer Encoder**: 2 layers with multi-head self-attention (4 heads)
-- **Embedding Dimension**: 128
-- **Grid Size**: 56×56 (from 224×224 input)
-- **Benefits**: 97.8% fewer parameters than Darknet-53
-
-### YOLO Detection Head
-- Predicts bounding boxes, objectness, and class probabilities
-- 3 anchors per grid cell
-- 20 Pascal VOC classes
+| Component | Configuration |
+|---|---|
+| Backbone | Compact Convolutional Transformer |
+| Detection Head | YOLO-style |
+| Input Resolution | 224 × 224 |
+| Embedding Dimension | 128 |
+| Transformer Layers | 2 |
+| Attention Heads | 4 |
+| Detection Grid | 56 × 56 |
+| Anchors per Cell | 3 |
+| Object Classes | 20 |
 
 ## Dataset
 
-- **Pascal VOC 2012**
-- Located in: `../voc2012_dataset/VOC2012_train_val/VOC2012_train_val/`
-- 20 object classes (person, car, cat, dog, etc.)
-- Total images: 11,540
-- Training subset: 2,000 images (17.3% - CPU constraint)
+The model was trained using the Pascal VOC 2012 dataset.
 
-## Training
+A subset of 2,000 images was selected for training due to CPU and memory constraints.
 
-```bash
-cd yolo_cct
-python train.py
+The dataset contains 20 object categories, including people, vehicles, animals, and household objects.
+
+## Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Epochs | 25 |
+| Batch Size | 2 |
+| Learning Rate | 0.001 |
+| Optimizer | Adam |
+| Training Device | CPU |
+| Training Images | 2,000 |
+| Total Training Time | 34.14 hours |
+
+The custom loss function incorporates bounding-box regression, objectness, and classification components.
+
+## Experimental Results
+
+| Metric | Recorded Result |
+|---|---:|
+| Total Parameters | 1,367,883 |
+| Backbone Parameters | 1,029,376 |
+| Detection Head Parameters | 338,507 |
+| Model Size | 5.22 MB |
+| Initial Training Loss | 28.96 |
+| Final Training Loss | 4.47 |
+| Training Loss Reduction | 84.6% |
+| Experimental mAP@50 | 21.88% |
+| CPU Forward-Pass Speed | 5.29 FPS |
+
+The results demonstrate a functional lightweight object detection implementation with a compact parameter count.
+
+The experimental mAP is reported from the repository's custom evaluator and is not an official Pascal VOC benchmark.
+
+### Evaluation Limitations
+
+The current evaluation uses the trainval partition, which includes training images. Its custom AP implementation also requires improvements to enforce image-specific prediction matching.
+
+Therefore, the recorded mAP should be treated as a preliminary experimental result rather than independent held-out detection accuracy.
+
+CPU FPS measures model forward-pass throughput and does not include the complete image processing and visualization pipeline.
+
+## Technical Contributions
+
+- Custom transformer-based feature extraction architecture.
+- Integration of convolutional tokenization and multi-head self-attention.
+- Implementation of a YOLO-style detection head.
+- Custom object detection loss function.
+- Training checkpoint management and metric logging.
+- Multi-class object detection and visualization.
+- Experimental inference benchmarking.
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming | Python |
+| Deep Learning | PyTorch, torchvision |
+| Computer Vision | YOLO-style Object Detection |
+| Architecture | Compact Convolutional Transformer |
+| Data Processing | NumPy, Pillow |
+| Dataset | Pascal VOC 2012 |
+| Version Control | Git and GitHub |
+
+## Repository Structure
+
+```text
+CCT-YOLO-Real-Time-Object-Detection/
+├── models/
+│   ├── cct_backbone.py
+│   ├── yolo_head.py
+│   └── yolo_cct.py
+├── utils/
+│   ├── dataset.py
+│   └── loss.py
+├── outputs/
+│   ├── training_results.json
+│   ├── evaluation_results.json
+│   ├── yolo_cct_best.pth
+│   ├── yolo_cct_final.pth
+│   └── test_results/
+├── train.py
+├── evaluate.py
+├── test.py
+├── PROJECT_REPORT.md
+├── LICENSE
+└── README.md
 ```
 
-### Training Configuration
-- **Epochs**: 25 ✅ (completed)
-- **Batch Size**: 2 (CPU memory constraint)
-- **Learning Rate**: 0.001
-- **Image Size**: 224×224
-- **Grid Size**: 56×56
-- **Optimizer**: Adam
-- **Loss**: YOLO loss (bbox + objectness + classification)
-- **Hardware**: CPU only (34.1 hours total)
-- **Time per Epoch**: ~82 minutes
+## Installation
 
-## Evaluation
+### Clone the Repository
 
 ```bash
-python evaluate.py
+git clone https://github.com/kalina0817/CCT-YOLO-Real-Time-Object-Detection.git
+cd CCT-YOLO-Real-Time-Object-Detection
 ```
 
-Calculates:
-- **mAP@0.5**: Mean Average Precision at IoU threshold 0.5
-- **FPS**: Frames per second (inference speed)
-- **Model Size**: Parameters and MB
-
-## Testing
+### Install Dependencies
 
 ```bash
-python test.py
+pip install "torch>=2.0.0" torchvision pillow numpy
 ```
 
-Runs inference on sample images and visualizes detections.
+### Configure the Dataset
 
-## Expected Results
+The scripts expect Pascal VOC 2012 at the following relative location:
 
-### Comparison with Baseline YOLO
-
-| Metric | Baseline YOLO | YOLO-CCT (Achieved) | Improvement |
-|--------|---------------|---------------------|-------------|
-| Parameters | 61.5M | **1.37M** | **-97.8%** ⬇️ |
-| Model Size | ~235 MB | **5.22 MB** | **-97.8%** ⬇️ |
-| mAP@0.5 | ~57.9% | **21.88%** | -62% (limited training) |
-| FPS (CPU) | ~10-15 | **5.29** | -50% slower |
-| Backbone | Darknet-53 | CCT (Transformer) | ✅ Novel |
-| Training Data | Full dataset | 2K images (17%) | Limited |
-
-### Key Achievements
-- ✅ **Dramatic Size Reduction**: 97.8% fewer parameters (5.22 MB model)
-- ✅ **Functional Detection**: Successfully detects multiple object classes
-- ✅ **Best Classes**: Furniture (58%), Cat (56%), Aeroplane (54%)
-- ✅ **Proof of Concept**: Transformers work as YOLO backbone
-- ⚠️ **Performance Gap**: mAP limited by training subset (2K vs 11K images)
-
-## Requirements
-
-```bash
-torch>=2.0.0
-torchvision
-pillow
-numpy
+```text
+../voc2012_dataset/VOC2012_train_val/VOC2012_train_val/
 ```
+
+Update the dataset path in the scripts if the dataset is stored elsewhere.
 
 ## Usage
 
-### Quick Start
+### Train the Model
+
 ```bash
-cd yolo_cct
-
-# Train the model (25 epochs, ~34 hours on CPU)
 python train.py
+```
 
-# Evaluate on full dataset (mAP, FPS)
+### Evaluate the Model
+
+```bash
 python evaluate.py
+```
 
-# Test on sample images
+### Run Sample Image Inference
+
+```bash
 python test.py
 ```
 
-### Results Location
-- `outputs/yolo_cct_best.pth` - Trained model (5.22 MB)
-- `outputs/training_results.json` - Loss curves, training history
-- `outputs/evaluation_results.json` - mAP 21.88%, per-class AP
-- `outputs/test_results/` - Detection visualizations (5 images)
-- `PROJECT_REPORT.md` - Complete documentation
+Saved checkpoints and evaluation outputs are available in the `outputs/` directory. Git LFS may be required to retrieve large checkpoint files.
 
-## Model Files
+## Results and Documentation
 
-After training:
-- `outputs/yolo_cct_best.pth` - Best model during training
-- `outputs/yolo_cct_final.pth` - Final model after all epochs
-- `outputs/training_results.json` - Training metrics and history
-- `outputs/evaluation_results.json` - mAP, FPS, and comparison
+- [Training History](outputs/training_results.json)
+- [Evaluation Results](outputs/evaluation_results.json)
+- [Object Detection Examples](outputs/test_results/)
+- [Complete Project Report](PROJECT_REPORT.md)
 
-## References
+## Future Improvements
 
-- YOLO: You Only Look Once
-- CCT: Compact Convolutional Transformers
-- Pascal VOC Dataset
+- Train on the complete dataset using GPU acceleration.
+- Evaluate on an independent held-out dataset.
+- Correct prediction matching in the custom AP evaluator.
+- Compare baseline architectures under identical experimental conditions.
+- Improve detection accuracy across underperforming object categories.
+- Optimize inference for real-time deployment.
 
----
+## License
 
-## 📊 Project Summary
+This project is licensed under the MIT License.
 
-**Status**: ✅ **COMPLETE**  
-**Training**: December 8-9, 2025 (34.1 hours, 25 epochs)  
-**Final mAP**: 21.88% on Pascal VOC 2012  
-**Model Size**: 5.22 MB (1.37M parameters)  
-**Achievement**: Successfully replaced Darknet backbone with CCT transformer
+## Author
 
-### Files Delivered
-✅ Complete source code (`models/`, `utils/`, scripts)  
-✅ Trained model (`outputs/yolo_cct_best.pth`)  
-✅ Training results (`outputs/training_results.json`)  
-✅ Evaluation metrics (`outputs/evaluation_results.json`)  
-✅ Test visualizations (`outputs/test_results/`)  
-✅ Comprehensive report (`PROJECT_REPORT.md`)
+**Kalkidan Debassu**
 
-**Author**: Kalin  
-**Date**: December 10, 2025  
-**Objective**: ✅ Evaluate transformer-based backbone for YOLO → **Successfully Demonstrated**
+AI Engineer | M.S. in Computer Science
+
+University of the District of Columbia
+
+[GitHub Profile](https://github.com/kalina0817)
